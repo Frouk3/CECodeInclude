@@ -8,7 +8,7 @@ if (internet) then
    local res = internet.getURL("https://raw.githubusercontent.com/Frouk3/CECodeInclude/refs/heads/main/paste_name_which_to_pull_file.h")
    local file = io.open(getCheatEngineDir().."/include/paste_name_for_file_here.h", "w")
    if (file) then
-      file:write(res:gsub("\n", ""))
+      file:write(res)
       file:close()
    end
 end
