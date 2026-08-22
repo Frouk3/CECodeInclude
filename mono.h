@@ -1305,6 +1305,27 @@ MonoClass *mono_findClass(const char *szAssembly, const char *namespaze, const c
     return mono_class_from_name(image, namespaze, name);
 }
 
+// returns the first method with the given name and parameter count, or NULL if not found
+MonoMethod *mono_class_findMethod(MonoClass *klass, const char *name, int param_count)
+{
+    void *iter = 0;
+    for (MonoMethod *method = mono_class_get_methods(klass, &iter); method; method = mono_class_get_methods(klass, &iter))
+    {
+        const char *methodName = mono_method_get_name(method);
+        if (_stricmp(methodName, name) == 0)
+        {
+            MonoMethodSignature *sig = mono_method_signature(method);
+            if (!sig)
+                continue;
+
+            if (mono_signature_get_param_count(sig) == param_count)
+                return method;
+        }
+    }
+
+    return 0;
+}
+
 MonoArray *Unity_FindObjectsOfTypeAll(MonoClass *klass)
 {
     MonoDomain *domain = mono_domain_get();
