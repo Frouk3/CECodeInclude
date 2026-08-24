@@ -13,3 +13,15 @@ if (internet) then
    end
 end
 ```
+Example for pulling mono.h from commit based on commit's SHA256
+```lua
+local internet = getInternet('ce')
+if (internet) then
+   local res = internet.getURL("https://raw.githubusercontent.com/Frouk3/CECodeInclude/36b9a8b18095da811eb05c470e210a0282e68f4e/mono.h"):gsub("\r", "")
+   local file = io.open(getCheatEngineDir().."/include/mono.h", "w")
+   if (file) then
+      file:write(res)
+      file:close()
+   end
+end
+```
